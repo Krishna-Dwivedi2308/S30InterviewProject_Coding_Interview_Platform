@@ -6,11 +6,15 @@ export const useJoinMeeting = () => {
   const navigate = useNavigate();
 
   const handleJoinMeeting = async (email, meetingId) => {
-    await meetingIdExists(meetingId);
-    toast.success('Meeting joined successfully');
+    try {
+      await meetingIdExists(meetingId);
+      toast.success('Meeting joined successfully');
 
-    navigate(`/meet/${meetingId}/${email}`);
-    window.setTimeout(() => {}, 400);
+      navigate(`/meet/${meetingId}/${email}`);
+    } catch (error) {
+      toast.error('Meeting does not exist');
+      throw error;
+    }
   };
 
   return handleJoinMeeting;

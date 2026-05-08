@@ -7,11 +7,19 @@ const api = axios.create({
 export default api;
 
 export const checkMeetingId = async (meetingId) => {
-  const response = await api.post(`/api/v1/meet/validateMeetingId/${meetingId}`);
-  return response.data;
+  try {
+    const response = await api.post(`/api/v1/meet/validateMeetingId/${meetingId}`);
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
 };
 
 export const meetingIdExists = async (meetingId) => {
-  const response = await api.get(`/api/v1/meet/checkMeetingIdExists/${meetingId}`);
-  return response.data;
+  try {
+    const response = await api.get(`/api/v1/meet/checkMeetingIdExists/${meetingId}`);
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
 };
